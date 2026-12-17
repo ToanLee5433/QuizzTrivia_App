@@ -27,7 +27,7 @@ The app uses React, TypeScript, Vite, and Firebase. Its multiplayer features rel
 
 ## Local development
 
-1. Use Node.js 22 and npm. Before opening the app, point [the Firebase client configuration](src/lib/firebase/config.ts) to your own development project. Review any service endpoints you plan to use. Do not test against or deploy to the live project, and do not commit local configuration changes.
+1. Use Node.js 24 and npm (verified with Node.js 24.24.0 and npm 11.21.3). Before opening the app, point [the Firebase client configuration](src/lib/firebase/config.ts) to your own development project. Review any service endpoints you plan to use. Do not test against or deploy to the live project, and do not commit local configuration changes.
 2. Install packages and start the app from the repository root:
 
    ```sh
@@ -36,6 +36,8 @@ The app uses React, TypeScript, Vite, and Firebase. Its multiplayer features rel
    ```
 
 3. Open the URL printed by Vite. Use synthetic quiz questions and accounts. Run `npm run build` to build the frontend and `npm run preview` to preview that build locally.
+
+Run `npm test -- --runInBand` for the checked-in Jest regression tests. Tests mock the Firebase callable and do not require production credentials.
 
 **Credentials:** Do not put private provider keys in `VITE_*` variables; Vite exposes them to the browser. Leave provider keys unset for basic development and use a server-side integration for authenticated AI requests. Never publish secrets in issues or commits.
 
