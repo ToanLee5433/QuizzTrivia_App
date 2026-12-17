@@ -2,7 +2,8 @@
 
 ![QuizzTrivia: a quiz-workspace illustration, not a product screenshot](docs/quizztrivia-cover.svg)
 
-**Tạo câu hỏi, mở phòng chơi và ôn lại theo nhịp của bạn.**  
+**Tạo câu hỏi, mở phòng chơi và ôn lại theo nhịp của bạn.**
+
 *A Vietnamese–English quiz workspace for creating, hosting, and practicing.*
 
 [Chức năng](#chức-năng--features) · [Chạy thử](#local-development) · [Góp ý](#góp-ý--contributing) · [MIT](LICENSE)
