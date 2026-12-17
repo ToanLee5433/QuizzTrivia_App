@@ -28,4 +28,4 @@ Include the steps to reproduce it, expected and actual behavior, and your browse
 
 ## License
 
-The license file for original project code is pending. Third-party dependencies and assets retain their respective licenses.
+The original QuizzTrivia source code and accompanying documentation are licensed under the [MIT License](LICENSE). Third-party software, media, and other assets remain subject to their respective licenses.
