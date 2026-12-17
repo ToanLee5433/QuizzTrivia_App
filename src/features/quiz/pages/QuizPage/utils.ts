@@ -1,13 +1,14 @@
-import { Question, AnswerValue } from '../../types';
+import type { Question, AnswerValue } from '../../types';
 
 // Utility function để kiểm tra đáp án điền từ
-export const checkShortAnswer = (userAnswer: string, question: Question): boolean => {
+export const checkShortAnswer = (userAnswer: string, question: Pick<Question, 'type' | 'correctAnswer' | 'acceptedAnswers'>): boolean => {
   if (question.type !== 'short_answer') return false;
   
   const normalizeAnswer = (answer: string) => 
-    answer.trim().toLowerCase().replace(/\s+/g, ' ');
+    answer.trim().toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
   
   const normalizedUserAnswer = normalizeAnswer(userAnswer);
+  if (!normalizedUserAnswer) return false;
   
   // Kiểm tra với correctAnswer
   if (question.correctAnswer && normalizeAnswer(question.correctAnswer) === normalizedUserAnswer) {

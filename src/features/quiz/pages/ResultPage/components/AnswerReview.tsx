@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Quiz } from '../../../types';
 import { ResultState } from '../types';
+import { checkShortAnswer } from '../../QuizPage/utils';
 import Button from '../../../../../shared/components/ui/Button';
 import SafeHTML from '../../../../../shared/components/ui/SafeHTML';
 import { VideoPlayer } from '../../../../../shared/components/ui/VideoPlayer';
@@ -68,18 +69,7 @@ export const AnswerReview: React.FC<AnswerReviewProps> = ({ quiz, result }) => {
                 break;
               }
               case 'short_answer': {
-                const normalizeAnswer = (answer: string) => 
-                  answer.trim().toLowerCase().replace(/\s+/g, ' ');
-                
-                const normalizedUserAnswer = normalizeAnswer(userAnswerValue || '');
-                
-                if (question.correctAnswer && normalizeAnswer(question.correctAnswer) === normalizedUserAnswer) {
-                  isCorrect = true;
-                } else if (question.acceptedAnswers) {
-                  isCorrect = question.acceptedAnswers.some(accepted => 
-                    normalizeAnswer(accepted) === normalizedUserAnswer
-                  );
-                }
+                isCorrect = typeof userAnswerValue === 'string' && checkShortAnswer(userAnswerValue, question);
                 userAnswerText = userAnswerValue || t('result.not_answered', 'Not answered');
                 break;
               }

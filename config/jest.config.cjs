@@ -1,5 +1,6 @@
 /** @type {import('jest').Config} */
 module.exports = {
+  rootDir: '..',
   // Chỉ định environment
   testEnvironment: 'jsdom',
   
