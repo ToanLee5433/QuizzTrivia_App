@@ -19,6 +19,12 @@
 
 The app uses React, TypeScript, Vite, and Firebase. Its multiplayer features rely on a configured backend. The illustration above presents the concept; it is not a screenshot or a live demo.
 
+## Mức sử dụng · Usage
+
+**186 người dùng truy cập · 1.398 lượt xem trang** *(01/08/2025–16/12/2026)*
+
+*Google Analytics reports 186 total users for the `page_view` event and 1,398 page views from August 1, 2025 to December 16, 2026. This measures visits, not quiz completions or registered accounts.*
+
 ## Local development
 
 1. Use Node.js 22 and npm. Before opening the app, point [the Firebase client configuration](src/lib/firebase/config.ts) to your own development project. Review any service endpoints you plan to use. Do not test against or deploy to the live project, and do not commit local configuration changes.
