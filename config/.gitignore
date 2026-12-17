@@ -1,3 +1,1 @@
-# Configuration files in root (redirected to config/)
-/postcss.config.js
-/tailwind.config.js
+# Build configuration in this directory is intentionally tracked.

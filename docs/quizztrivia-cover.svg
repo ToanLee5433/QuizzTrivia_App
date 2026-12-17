@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="344" viewBox="0 0 1080 344" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif" font-weight="700">
+<title id="title">QuizzTrivia</title>
+<desc id="desc">Quiz illustration, not a screenshot. The correct answer to 2 cubed plus 3 squared is 17.</desc>
+<defs><linearGradient id="bg" x2="100%" y2="40%"><stop stop-color="#161535"/><stop offset="1" stop-color="#3D2D86"/></linearGradient></defs>
+<rect width="1080" height="344" rx="24" fill="url(#bg)"/>
+<g fill="none" stroke="#9387F6" opacity=".32"><circle cx="826" cy="172" r="233"/><circle cx="826" cy="172" r="261"/></g>
+<g fill="#B4F6D8"><path d="M71 59h26q9 0 9 9v15q0 9-9 9H81l-12 9v-9q-7-1-7-9V68q0-9 9-9"/><path d="M76 75l6 6 10-11" fill="none" stroke="#191936" stroke-width="4" stroke-linecap="round"/>
+<text x="124" y="84" font-size="19" letter-spacing="3">QUIZ STUDIO</text></g>
+<text x="57" y="196" font-size="88" letter-spacing="-2" fill="white">Quizz<tspan fill="#B4F6D8">Trivia</tspan></text>
+<g fill="#312D5D" stroke="#706AA6"><rect x="62" y="237" width="154" height="47" rx="14"/><rect x="228" y="237" width="150" height="47" rx="14"/><rect x="390" y="237" width="155" height="47" rx="14"/></g>
+<g fill="white" text-anchor="middle" font-size="19"><text x="139" y="267">Quiz editor</text><text x="303" y="267">Live rooms</text><text x="467" y="267">Offline play</text></g>
+<rect x="639" y="49" width="380" height="248" rx="24" transform="rotate(6 829 173)" fill="#AA92FF"/>
+<rect x="628" y="48" width="380" height="248" rx="24" fill="#FCFBFF"/>
+<g text-anchor="middle" fill="#221E46"><text x="818" y="85" fill="#65579F" font-size="15" letter-spacing="2">MINH HỌA / ILLUSTRATION</text>
+<text x="818" y="142" font-size="46">2³ + 3² = ?</text>
+<g fill="#EAE7FA"><rect x="656" y="164" width="153" height="48" rx="14"/><rect x="656" y="225" width="153" height="48" rx="14"/><rect x="827" y="225" width="153" height="48" rx="14"/></g>
+<rect x="827" y="164" width="153" height="48" rx="14" fill="#B4F6D8" stroke="#30A483" stroke-width="2"/>
+<g font-size="24"><text x="732" y="196">13</text><text x="894" y="196">17</text><text x="732" y="257">25</text><text x="904" y="257">36</text></g></g>
+<path d="M937 188l6 6 12-13" stroke="#146B55" fill="none" stroke-width="4" stroke-linecap="round"/>
+<path d="M1006 23q3 23 26 26-23 3-26 26-3-23-26-26 23-3 26-26M615 240q2 16 18 18-16 2-18 18-2-16-18-18 16-2 18-18" fill="#FFD57D"/>
+</svg>

@@ -1,3 +1,4 @@
+import { normalizeOrderingItems } from './normalizeOrderingItems';
 // Firebase AI Service using Google Generative AI (Gemini)
 // Service để tạo câu hỏi tự động bằng AI
 // Updated: 2025-12 - Using gemini-2.5-flash-lite with multimodal support (PDF, images)
@@ -300,31 +301,6 @@ Example formats:
   }
 
   /**
-   * Convert AI orderingItems format to UI format
-   */
-  private static convertOrderingItems(aiItems: any): any {
-    if (!aiItems) return undefined;
-    
-    // If already has id field, return as-is
-    if (Array.isArray(aiItems) && aiItems.length > 0 && aiItems[0].id) {
-      return aiItems;
-    }
-    
-    // Convert from AI format: ["item1", "item2"] or [correctOrder indices]
-    // to UI format: [{id, text, correctOrder}]
-    if (Array.isArray(aiItems)) {
-      return aiItems.map((item, idx) => ({
-        id: `order_${idx + 1}`,
-        text: typeof item === 'string' ? item : item.text || '',
-        correctOrder: idx + 1,
-        imageUrl: item.imageUrl
-      }));
-    }
-    
-    return undefined;
-  }
-
-  /**
    * Convert AI matchingPairs format to UI format
    */
   private static convertMatchingPairs(aiPairs: any): any {
@@ -400,7 +376,7 @@ Example formats:
           // Advanced question type fields
           correctAnswer: questionData.correctAnswer,
           acceptedAnswers: questionData.acceptedAnswers,
-          orderingItems: this.convertOrderingItems(questionData.orderingItems),
+          orderingItems: questionType === 'ordering' ? normalizeOrderingItems(questionData.orderingItems, questionData.correctOrder) : undefined,
           matchingPairs: this.convertMatchingPairs(questionData.matchingPairs),
           textWithBlanks: questionData.textWithBlanks,
           blanks: this.convertBlanks(questionData.blanks)

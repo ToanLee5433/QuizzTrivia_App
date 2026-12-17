@@ -6,6 +6,7 @@ import { RootState } from '../../../../lib/store';
 import { setQuizTimer } from '../../store';
 import { useQuizData, useQuizSession, useQuizTimer, useQuizNavigation, useQuizSettings } from './hooks';
 import Timer from './components/Timer';
+import { checkShortAnswer } from './utils';
 import QuestionRenderer from './components/QuestionRenderer';
 import ConfirmationModals from './components/ConfirmationModals';
 import LearningResourcesView from './components/LearningResourcesView';
@@ -501,6 +502,9 @@ const QuizPageContent: React.FC<QuizPageContentProps> = ({ quiz }) => {
   
   // Check if answer is correct
   const checkAnswer = (question: Question, answer: AnswerValue): boolean => {
+    if (question.type === 'short_answer') {
+      return typeof answer === 'string' && checkShortAnswer(answer, question);
+    }
     const correctAnswer = getCorrectAnswer(question);
     if (correctAnswer === null || answer === null || answer === undefined) return false;
     
@@ -518,22 +522,6 @@ const QuizPageContent: React.FC<QuizPageContentProps> = ({ quiz }) => {
       const sortedCorrect = [...correctAnswer].sort();
       const sortedAnswer = [...answer].sort();
       return JSON.stringify(sortedCorrect) === JSON.stringify(sortedAnswer);
-    }
-    
-    // For short_answer - case insensitive comparison with trim
-    if (question.type === 'short_answer' && typeof correctAnswer === 'string') {
-      if (typeof answer !== 'string') return false;
-      const userAnswer = answer.trim().toLowerCase();
-      const correct = correctAnswer.trim().toLowerCase();
-      
-      // Also check acceptedAnswers if available
-      if (userAnswer === correct) return true;
-      if (question.acceptedAnswers) {
-        return question.acceptedAnswers.some(
-          acc => acc.trim().toLowerCase() === userAnswer
-        );
-      }
-      return false;
     }
     
     // For fill_blanks - check each blank
